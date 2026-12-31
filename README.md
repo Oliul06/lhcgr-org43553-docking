@@ -34,7 +34,7 @@ What stood out to me most is how nicely the two projects line up: two Loss-of-Fu
 
 ## Images
 ### Template-Based Docking (`FitPocket F1`, PDB `7FIH`)
-![FitPocket F1 Template-Based Docking](f1_template_7fih.jpg)
+![FitPocket F1 Template-Based Docking](f1_template_7fih.png)
 
 ### Blind Docking (`CurPocket C1`)
-![CurPocket C1 Blind Docking](c1_blind_docking.jpg)
+![CurPocket C1 Blind Docking](c1_blind_docking..png)
