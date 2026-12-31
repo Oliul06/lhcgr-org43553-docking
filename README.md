@@ -43,6 +43,12 @@ This is a first look. Two overlaps out of 20 curated mutations suggest a possibl
 - The `F1` score is a placeholder and carries no binding-energy information.
 - No experimental or free-energy validation was performed.
 
+
+
 ## Images
 
-### Template-Based Docking (`FitPocket F1`, PDB
+### Template-Based Docking (`FitPocket F1`, PDB `7FIH`)
+![FitPocket F1 Template-Based Docking](f1_template_7fih.png)
+
+### Blind Docking (`CurPocket C1`)
+![CurPocket C1 Blind Docking](c1_blind_docking..png)
