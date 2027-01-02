@@ -29,13 +29,13 @@ As a follow-up, I wanted to see whether any of those curated mutations sit insid
 | **`F1-C1`** | Template-based (`FitPocket`, PDB `7FIH`) | `0` (template pose, not comparable) | **`A593P`** (Loss, transmembrane) |
 | **`C4`** | Blind docking (`CurPocket`) | `-7.3` | **`M398T`**, **`M571I`** (both Gain, transmembrane) |
 | **`C3`** | Blind docking (`CurPocket`) | `-6.4` | None found |
-| **`C5`** | Blind docking (`CurPocket`) | `-6.0` | None found |
+| **`C5`** | Blind docking (`CurPocket`) | `-6.0` | **`D564G`**, **`A568V`**, **`M571I`** (all Gain) |
 | **`Custom`** | Targeted dock (`349:A,515:A,585:A,593:A,604:A`) | `-5.9` | Re-scored template pocket |
 
 ## Connection to the first project
-Three of the 20 mutations I curated in Project #1 appear among the contact residues of docked pockets. **`A593P`** (Loss-of-Function, transmembrane) lies in the top-ranked pocket, which matches the known Org 43553 site from `7FIH`. **`M398T`** and **`M571I`** (both Gain-of-Function, transmembrane) lie in the blind-docking pocket `C4`.
+Five of the 20 mutations I curated in Project #1 appear among the contact residues of docked pockets. **`A593P`** (Loss-of-Function, transmembrane) lies in the top-ranked pocket `F1-C1`, which matches the known Org 43553 site from `7FIH`. The blind-docking pockets `C4` and `C5` contain only Gain-of-Function mutations: **`M398T`** and **`M571I`** in `C4`, and **`D564G`**, **`A568V`** and **`M571I`** in `C5`.
 
-This is a first look. Being near a docked ligand does not show that a mutation affects binding, and three overlaps out of 20 curated mutations are not proof of a link.
+This is a first look. Being near a docked ligand does not show that a mutation affects binding, and five overlaps out of 20 curated mutations are not proof of a link.
 
 ## Limitations
 - The 20 mutations were hand-picked, so the overlaps cannot show how common they are among patients.
