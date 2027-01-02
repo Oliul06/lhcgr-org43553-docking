@@ -7,7 +7,7 @@ As a follow-up, I wanted to see whether any of those curated mutations sit insid
 
 ## What I used
 - **Protein:** Human LHCGR AlphaFold model (`AF-P22888-F1`, Chain A)
-- **Ligand:** Org 43553 (`org43553.sdf`, PDB ligand `55Z`)
+- **Ligand:** Org 43553 (PDB ligand `55Z`)
 - **Docking tool:** CB-Dock3 (AutoDock Vina, CurPockets, and FitPocket)
 - **Reference structure:** Cryo-EM structure of LHCGR bound to Org 43553 (PDB: `7FIH`)
 
