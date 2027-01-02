@@ -14,27 +14,28 @@ As a follow-up, I wanted to see whether any of those curated mutations sit insid
 ## What I did and found
 
 1. **Blind docking (`CurPockets`):**
-   I let CB-Dock3 find cavities on its own, without telling it where the drug binds. The top pocket (**`C1`**) scored **`-8.2 kcal/mol`** (volume: **`2503 Å³`**) and overlapped with **`E354K`**, a Loss-of-Function mutation from Project #1 located in the extracellular domain. Because `C1` is very large, it is probably not the true Org 43553 binding site. Another blind-docking cavity (**`C4`**) scored **`-7.3 kcal/mol`** across 32 contact residues.
+   I let CB-Dock3 find cavities on its own, without telling it where the drug binds. The blind-docking cavities scored **`C4`: `-7.3`**, **`C3`: `-6.4`** and **`C5`: `-6.0` kcal/mol**. `C4` had 32 contact residues, and `C3` and `C5` had 27 each.
 
 2. **Template-based docking (`FitPocket F1`, PDB `7FIH`):**
-   I used the experimental cryo-EM complex (`7FIH`) as a template to map the known binding site onto the AlphaFold model. CB-Dock3 shows **`-0.0`** as the Vina score here. This is a placeholder, because it copies the experimental coordinates instead of running AutoDock Vina's scoring. The pocket had **27 contact residues**, and **`A593P`** (a transmembrane Loss-of-Function mutation from Project #1) lies inside it.
+   I used the experimental cryo-EM complex (`7FIH`) as a template to map the known binding site onto the AlphaFold model. CB-Dock3 reported the top pocket as **`F1-C1`**, where the template pocket and a blind-search cavity coincide. It had **27 contact residues**. CB-Dock3 shows a Vina score of `0` for this pocket because the pose is copied from the experimental template, so it cannot be compared with the other scores.
 
 3. **Targeted docking (re-scoring `F1`):**
-   Since `F1` gave `-0.0`, I ran a targeted custom-cavity dock using 5 anchor residues from that pocket (`349:A,515:A,585:A,593:A,604:A`) to get a real AutoDock Vina score. This gave **`-5.9 kcal/mol`** with 26 contact residues.
+   Since the template pocket has no real Vina score, I ran a targeted custom-cavity dock using 5 anchor residues from that pocket (`349:A,515:A,585:A,593:A,604:A`). This gave **`-5.9 kcal/mol`** with 26 contact residues.
 
 ## Summary
 
-| Pocket | Method | Vina Score (kcal/mol) | Mutation Overlap |
+| Pocket | Method | Vina Score (kcal/mol) | Mutations among contact residues |
 | :--- | :--- | :--- | :--- |
-| **`C1`** | Blind docking (`CurPocket`) | `-8.2` | **`E354K`** (Loss-of-Function, extracellular) |
-| **`C4`** | Blind docking (`CurPocket`) | `-7.3` | None |
-| **`F1`** | Template-based (`FitPocket`, PDB `7FIH`) | `-0.0` *(placeholder)* | **`A593P`** (Loss-of-Function, transmembrane; 27 residues) |
-| **`Custom`** | Targeted dock (`349:A,515:A,585:A,593:A,604:A`) | `-5.9` | Re-scored `F1` transmembrane pocket |
+| **`F1-C1`** | Template-based (`FitPocket`, PDB `7FIH`) | `0` (template pose, not comparable) | **`A593P`** (Loss, transmembrane) |
+| **`C4`** | Blind docking (`CurPocket`) | `-7.3` | **`M398T`**, **`M571I`** (both Gain, transmembrane) |
+| **`C3`** | Blind docking (`CurPocket`) | `-6.4` | None found |
+| **`C5`** | Blind docking (`CurPocket`) | `-6.0` | None found |
+| **`Custom`** | Targeted dock (`349:A,515:A,585:A,593:A,604:A`) | `-5.9` | Re-scored template pocket |
 
 ## Connection to the first project
-Two Loss-of-Function mutations I had already curated in Project #1 fall inside docked pockets in this run. **`A593P`** (transmembrane) lies in the `7FIH` template pocket `F1`, the known Org 43553 binding region, so it is the more meaningful overlap. **`E354K`** (extracellular) lies in the large blind-docking pocket `C1`, which is probably not the true binding site.
+Three of the 20 mutations I curated in Project #1 appear among the contact residues of docked pockets. **`A593P`** (Loss-of-Function, transmembrane) lies in the top-ranked pocket, which matches the known Org 43553 site from `7FIH`. **`M398T`** and **`M571I`** (both Gain-of-Function, transmembrane) lie in the blind-docking pocket `C4`.
 
-This is a first look. Two overlaps out of 20 curated mutations suggest a possible link between mutation location and the ligand-binding region, but they are not proof.
+This is a first look. Being near a docked ligand does not show that a mutation affects binding, and three overlaps out of 20 curated mutations are not proof of a link.
 
 ## Limitations
 - The 20 mutations were hand-picked, so the overlaps cannot show how common they are among patients.
