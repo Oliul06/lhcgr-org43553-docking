@@ -14,7 +14,7 @@ As a follow-up, I wanted to see whether any of those curated mutations sit insid
 ## What I did and found
 
 1. **Blind docking (`CurPockets`):**
-   I let CB-Dock3 find cavities on its own, without telling it where the drug binds. The top pocket (**`C1`**) scored **`-8.2 kcal/mol`** (volume: **`2503 Å³`**) and overlapped with **`E354K`**, a Loss-of-Function mutation from Project #1 located in the extracellular domain. Because `C1` is very large, it is probably not the true Org 43553 binding site. Another blind-docking cavity (**`C4`**) scored **`-7.6 kcal/mol`** across 31 contact residues.
+   I let CB-Dock3 find cavities on its own, without telling it where the drug binds. The top pocket (**`C1`**) scored **`-8.2 kcal/mol`** (volume: **`2503 Å³`**) and overlapped with **`E354K`**, a Loss-of-Function mutation from Project #1 located in the extracellular domain. Because `C1` is very large, it is probably not the true Org 43553 binding site. Another blind-docking cavity (**`C4`**) scored **`-7.3 kcal/mol`** across 32 contact residues.
 
 2. **Template-based docking (`FitPocket F1`, PDB `7FIH`):**
    I used the experimental cryo-EM complex (`7FIH`) as a template to map the known binding site onto the AlphaFold model. CB-Dock3 shows **`-0.0`** as the Vina score here. This is a placeholder, because it copies the experimental coordinates instead of running AutoDock Vina's scoring. The pocket had **27 contact residues**, and **`A593P`** (a transmembrane Loss-of-Function mutation from Project #1) lies inside it.
@@ -27,7 +27,7 @@ As a follow-up, I wanted to see whether any of those curated mutations sit insid
 | Pocket | Method | Vina Score (kcal/mol) | Mutation Overlap |
 | :--- | :--- | :--- | :--- |
 | **`C1`** | Blind docking (`CurPocket`) | `-8.2` | **`E354K`** (Loss-of-Function, extracellular) |
-| **`C4`** | Blind docking (`CurPocket`) | `-7.6` | None |
+| **`C4`** | Blind docking (`CurPocket`) | `-7.3` | None |
 | **`F1`** | Template-based (`FitPocket`, PDB `7FIH`) | `-0.0` *(placeholder)* | **`A593P`** (Loss-of-Function, transmembrane; 27 residues) |
 | **`Custom`** | Targeted dock (`349:A,515:A,585:A,593:A,604:A`) | `-5.9` | Re-scored `F1` transmembrane pocket |
 
